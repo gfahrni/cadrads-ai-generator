@@ -62,7 +62,7 @@ class TestDescriptor(unittest.TestCase):
                 "per_lesion": [{"vessel": "LAD", "segment": "proximal", "stenosis_pct": 84, "cadrads": "4"}],
                 "agatston": 312, "age": 71, "sex": "female", "indication": "stable",
                 "language": "en", "style": "structured", "technique": "retrospective",
-                "stent_site": "RCA mid", "graft_site": None, "vulnerable_site": None,
+                "stent_site": "RCA mid", "graft_site": None, "hrp_site": None,
                 "exception_site": None, "non_evaluable": [], "incidental": [],
             },
         ]

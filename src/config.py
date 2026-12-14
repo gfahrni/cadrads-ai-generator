@@ -50,7 +50,7 @@ DEFAULTS = {
         "cadrads_distribution": "auto",
         "cadrads_weights": {"0": 0.05, "1": 0.25, "2": 0.25, "3": 0.15, "4A": 0.15, "4B": 0.08, "5": 0.07},
         "lesion_mode": "multi",
-        "modifier_weights": {"S": 0.15, "G": 0.08, "E": 0.05, "V": 0.10, "N": 0.08},
+        "modifier_weights": {"S": 0.15, "G": 0.08, "E": 0.05, "HRP": 0.10, "N": 0.08},
     },
     "other_structures": {
         "describe_normal": False,

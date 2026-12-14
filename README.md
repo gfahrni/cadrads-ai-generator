@@ -167,7 +167,7 @@ the program with a message listing the allowed values.
 | `generation` | `cadrads_distribution` | `"auto"` | `auto`, `uniform` or `manual` |
 | `generation` | `cadrads_weights` | see file | weights or percentages, normalised |
 | `generation` | `lesion_mode` | `"multi"` | `mono` = one lesion per patient, `multi` = 1 to 3 |
-| `generation` | `modifier_weights` | see file | frequency of S, G, E, V, N |
+| `generation` | `modifier_weights` | see file | frequency of S, G, E, HRP, N |
 | `generation` | `age_range` / `sex` / `indication` | `[45,88]` / `random` / `stable` | simulated population; `indication: "random"` draws stable/acute per case |
 | `other_structures` | `describe_normal` | `false` | describe the organs of the field of view |
 | `other_structures` | `include_incidental` | `false` | add minor incidental findings |
@@ -212,7 +212,7 @@ The previous formulation, in order of precedence on the most severe stenosis:
 | 8 | no plaque | `0` |
 
 The final label is composed as `CAD-RADS <category>/<P>/<modifiers>`, with
-modifiers sorted `N, S, G, E, V` (e.g. `CAD-RADS 3/P2/N/S`). Inapplicable
+modifiers sorted in the CAD-RADS 2.0 order `N, HRP, I, S, G, E` (e.g. `CAD-RADS 3/P2/N/HRP/S`; `I` is never generated). Inapplicable
 modifiers are dropped (no stent in CAD-RADS 0, no `N` without a non-diagnostic
 segment) and the decision is traced in `classification_trace`.
 
@@ -586,7 +586,7 @@ ones (modifiers constrain the plaque composition, composition determines the cal
 score, the stent goes on a segment with no significant stenosis, the graft into a
 diseased territory). `tests/test_plan_invariants.py` then asserts those rules over a
 full 2,000-case plan — "no stent on a stenosed segment", "no calcium without
-calcified plaque", "no vulnerable plaque on a calcified lesion" — so a future change
+calcified plaque", "no high-risk plaque on a calcified lesion" — so a future change
 to the generation order that reintroduces a contradiction fails the build.
 
 ---

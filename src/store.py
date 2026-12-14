@@ -192,7 +192,7 @@ class RunStore:
         "lesion_2_vessel", "lesion_2_segment", "lesion_2_stenosis", "lesion_2_plaque", "lesion_2_cadrads",
         "lesion_3_vessel", "lesion_3_segment", "lesion_3_stenosis", "lesion_3_plaque", "lesion_3_cadrads",
         "agatston", "age", "sex", "indication", "language", "style", "technique",
-        "stent_site", "graft_site", "vulnerable_site", "exception_site", "non_evaluable",
+        "stent_site", "graft_site", "hrp_site", "exception_site", "non_evaluable",
         "incidental", "words", "label_ok", "modifiers_ok", "incidental_ok",
         "attempts", "latency_s", "model", "prompt_sha", "unplanned_incidental",
     ]
@@ -233,7 +233,7 @@ class RunStore:
                 case["agatston"], case["age"], case["sex"], case["indication"],
                 case["language"], case["style"], case["technique"],
                 case["stent_site"] or "", case["graft_site"] or "",
-                case["vulnerable_site"] or "", case["exception_site"] or "",
+                case["hrp_site"] or "", case["exception_site"] or "",
                 "; ".join(case["non_evaluable"]),
                 "|".join(f["id"] for f in case.get("incidental") or []),
                 checks.get("length", {}).get("words", ""),

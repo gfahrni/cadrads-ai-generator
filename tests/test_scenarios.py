@@ -121,7 +121,7 @@ class TestTreeRules(unittest.TestCase):
     def test_5_always_has_an_occlusion_and_never_v(self):
         for scenario in self.scenarios["5"]:
             self.assertTrue(any(l["stenosis_pct"] >= 100 for l in scenario["lesions"]))
-            self.assertNotIn("V", scenario["modifiers"])
+            self.assertNotIn("HRP", scenario["modifiers"])
 
     def test_no_graft_modifier_below_a_surgical_stenosis(self):
         for target in ("0", "1", "2", "3"):
@@ -135,9 +135,9 @@ class TestTreeRules(unittest.TestCase):
                 self.assertNotIn("N", scenario["modifiers"])
 
     def test_modifiers_are_drawn_from_the_allowed_set(self):
-        allowed = {"0": {"E"}, "1": {"S", "V", "E"}, "2": {"S", "V", "E"},
-                   "3": {"S", "N", "V", "E"}, "4A": {"S", "G", "N", "V", "E"},
-                   "4B": {"S", "G", "N", "V", "E"}, "5": {"S", "G", "N", "E"}}
+        allowed = {"0": {"E"}, "1": {"S", "HRP", "E"}, "2": {"S", "HRP", "E"},
+                   "3": {"S", "N", "HRP", "E"}, "4A": {"S", "G", "N", "HRP", "E"},
+                   "4B": {"S", "G", "N", "HRP", "E"}, "5": {"S", "G", "N", "E"}}
         for target, scenario_list in self.scenarios.items():
             for scenario in scenario_list:
                 self.assertTrue(set(scenario["modifiers"]) <= allowed[target],

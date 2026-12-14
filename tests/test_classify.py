@@ -76,8 +76,14 @@ class TestLabel(unittest.TestCase):
                           non_evaluable=["RCA mid"], plaque_burden="P2")
         self.assertEqual(result["label"], "CAD-RADS 3/P2/N/S/G/E")
 
+    def test_hrp_follows_the_cad_rads_2_0_order(self):
+        # CAD-RADS 2.0 order: N, HRP, I, S, G, E (HRP replaces V of 1.0).
+        result = classify([lesion("LAD", 60)], modifiers=["E", "S", "HRP"],
+                          non_evaluable=["RCA mid"], plaque_burden="P2")
+        self.assertEqual(result["label"], "CAD-RADS 3/P2/N/HRP/S/E")
+
     def test_modifiers_dropped_in_cad_rads_0(self):
-        result = classify([], modifiers=["S", "V", "G", "E"])
+        result = classify([], modifiers=["S", "HRP", "G", "E"])
         self.assertEqual(result["category"], "0")
         self.assertEqual(result["modifiers"], ["E"])
         self.assertIsNone(result["plaque_burden"])

@@ -28,7 +28,7 @@ BURDEN_LEGEND = (
     "P is computed from the total amount of plaque in the coronary tree, not from the "
     "severity of the worst stenosis: one severe lesion still counts as one lesion. "
     "N = non-diagnostic segment, S = stent, G = graft, E = exception, "
-    "V = vulnerable plaque."
+    "HRP = high-risk plaque."
 )
 
 
@@ -111,10 +111,10 @@ def _scenario_block(case: dict, reference: dict) -> str:
         lines.append(f"Bypass graft: {case['graft_site']}, patent")
     if case.get("exception_site"):
         lines.append(f"Non-atherosclerotic abnormality (modifier E): {case['exception_site']}")
-    if case.get("vulnerable_site"):
+    if case.get("hrp_site"):
         lines.append(
-            f"High-risk plaque (modifier V): non-calcified plaque with low attenuation "
-            f"and positive remodelling in the {case['vulnerable_site']}"
+            f"High-risk plaque (modifier HRP): non-calcified plaque with low attenuation "
+            f"and positive remodelling in the {case['hrp_site']}"
         )
     if case["non_evaluable"]:
         lines.append("Non-diagnostic segments (non-evaluable, motion artefact): "
@@ -167,9 +167,9 @@ def _extra_rules(case: dict) -> str:
         rules.append(f"- Describe the bypass graft ({case['graft_site']}) in the findings.")
     if case.get("exception_site"):
         rules.append(f"- Describe the non-atherosclerotic abnormality: {case['exception_site']}.")
-    if case.get("vulnerable_site"):
+    if case.get("hrp_site"):
         rules.append(
-            f"- Describe the high-risk plaque in the {case['vulnerable_site']} "
+            f"- Describe the high-risk plaque in the {case['hrp_site']} "
             f"(low attenuation, positive remodelling)."
         )
     if case["non_evaluable"]:
