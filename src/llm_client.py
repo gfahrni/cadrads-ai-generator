@@ -83,8 +83,8 @@ class DryRunClient:
             body.append("Non-diagnostic segments: " + ", ".join(case["non_evaluable"]) + " (motion artefact).")
         if "E" in case["modifiers"]:
             body.append("An anomalous coronary origin is noted.")
-        if "V" in case["modifiers"]:
-            body.append("A vulnerable high-risk plaque is suspected.")
+        if "HRP" in case["modifiers"]:
+            body.append("A high-risk plaque is present (low attenuation, positive remodelling).")
         if case["plaque_burden"]:
             body.append(f"Overall coronary plaque burden: {case['plaque_burden']}.")
         for finding in case.get("incidental") or []:

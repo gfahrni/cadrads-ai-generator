@@ -119,7 +119,7 @@ def _modifiers(rng, allowed, cfg):
 
 
 def _soft_plaque(lesions, rng):
-    """Modifier V needs a non-calcified plaque to describe."""
+    """Modifier HRP needs a non-calcified plaque to describe."""
     if any(l["plaque"] == "non-calcified" for l in lesions):
         return
     if lesions:
@@ -149,7 +149,7 @@ def scenario_1(rng, reference, cfg, age):
       - associated lesions: grade 1 only (a grade 2 would raise the patient category);
       - left main excluded: a left main plaque under 50 % is not a meaningful
         CAD-RADS 1 example, and >= 50 % would force 4B;
-      - S allowed (a patent stent elsewhere), V allowed (a vulnerable plaque is often
+      - S allowed (a patent stent elsewhere), HRP allowed (a high-risk plaque is often
         non-obstructive), E allowed;
       - G excluded: a bypass needs a >= 70 % stenosis, impossible here;
       - N excluded: a non-diagnostic segment with no stenosis >= 50 % reclassifies
@@ -160,8 +160,8 @@ def scenario_1(rng, reference, cfg, age):
     if budget > 1:
         _fill(rng, reference, lesions, budget, ("1",), (CORONARY,), age)
 
-    modifiers = _modifiers(rng, ("S", "V", "E"), cfg)
-    if "V" in modifiers:
+    modifiers = _modifiers(rng, ("S", "HRP", "E"), cfg)
+    if "HRP" in modifiers:
         _soft_plaque(lesions, rng)
     return {"lesions": lesions, "modifiers": modifiers}
 
@@ -175,15 +175,15 @@ def scenario_2(rng, reference, cfg, age):
     Tree:
       - associated lesions: grade 1 or 2, in other coronary arteries;
       - left main excluded, as in CAD-RADS 1 (>= 50 % forces 4B);
-      - S, V, E allowed; G excluded (needs >= 70 %); N excluded (would give N).
+      - S, HRP, E allowed; G excluded (needs >= 70 %); N excluded (would give N).
     """
     budget = _budget(rng, cfg)
     lesions = [_lesion(rng, reference, rng.choice(CORONARY), "2", age)]
     if budget > 1:
         _fill(rng, reference, lesions, budget, ("1", "2"), (CORONARY,), age)
 
-    modifiers = _modifiers(rng, ("S", "V", "E"), cfg)
-    if "V" in modifiers:
+    modifiers = _modifiers(rng, ("S", "HRP", "E"), cfg)
+    if "HRP" in modifiers:
         _soft_plaque(lesions, rng)
     return {"lesions": lesions, "modifiers": modifiers}
 
@@ -201,15 +201,15 @@ def scenario_3(rng, reference, cfg, age):
       - N is now compatible: with a >= 50 % stenosis the category survives and N is
         added as a modifier;
       - G still excluded: a bypass needs >= 70 %;
-      - S, V, E, N allowed.
+      - S, HRP, E, N allowed.
     """
     budget = _budget(rng, cfg)
     lesions = [_lesion(rng, reference, rng.choice(CORONARY), "3", age)]
     if budget > 1:
         _fill(rng, reference, lesions, budget, ("1", "2", "3"), (CORONARY,), age)
 
-    modifiers = _modifiers(rng, ("S", "N", "V", "E"), cfg)
-    if "V" in modifiers:
+    modifiers = _modifiers(rng, ("S", "N", "HRP", "E"), cfg)
+    if "HRP" in modifiers:
         _soft_plaque(lesions, rng)
     return {"lesions": lesions, "modifiers": modifiers}
 
@@ -225,7 +225,7 @@ def scenario_4a(rng, reference, cfg, age):
       - associated lesions: grade 1-3 when the budget allows a third lesion (a third
         severe vessel would make it 4B), grade 1-4 when at most two lesions in total;
       - left main excluded entirely: >= 50 % would force 4B;
-      - S, G, V, E, N allowed: G becomes possible because >= 70 % is a surgical
+      - S, G, HRP, E, N allowed: G becomes possible because >= 70 % is a surgical
         indication.
     """
     budget = _budget(rng, cfg)
@@ -235,8 +235,8 @@ def scenario_4a(rng, reference, cfg, age):
         grades = ("1", "2", "3") if budget >= 3 else ("1", "2", "3", "4")
         _fill(rng, reference, lesions, budget, grades, (CORONARY,), age)
 
-    modifiers = _modifiers(rng, ("S", "G", "N", "V", "E"), cfg)
-    if "V" in modifiers:
+    modifiers = _modifiers(rng, ("S", "G", "N", "HRP", "E"), cfg)
+    if "HRP" in modifiers:
         _soft_plaque(lesions, rng)
     return {"lesions": lesions, "modifiers": modifiers}
 
@@ -253,7 +253,7 @@ def scenario_4b(rng, reference, cfg, age):
       (b) THREE VESSELS: 70-99 % in LAD, LCX and RCA simultaneously. This shape needs
           three lesions, so it is impossible in mono mode.
 
-    S, G, V, E, N allowed.
+    S, G, HRP, E, N allowed.
     """
     budget = _budget(rng, cfg)
     three_vessel_possible = budget >= 3
@@ -267,8 +267,8 @@ def scenario_4b(rng, reference, cfg, age):
         if budget > 1:
             _fill(rng, reference, lesions, budget, ("1", "2", "3", "4"), (CORONARY,), age)
 
-    modifiers = _modifiers(rng, ("S", "G", "N", "V", "E"), cfg)
-    if "V" in modifiers:
+    modifiers = _modifiers(rng, ("S", "G", "N", "HRP", "E"), cfg)
+    if "HRP" in modifiers:
         _soft_plaque(lesions, rng)
     return {"lesions": lesions, "modifiers": modifiers}
 
@@ -284,7 +284,7 @@ def scenario_5(rng, reference, cfg, age):
         clinical entity and is not modelled);
       - associated lesions of any grade, including a second occlusion: the category
         stays 5;
-      - V excluded: a vulnerable plaque cannot be described on a totally occluded
+      - HRP excluded: a high-risk plaque cannot be described on a totally occluded
         segment, so the model could not honour it;
       - S, G, E, N allowed.
     """

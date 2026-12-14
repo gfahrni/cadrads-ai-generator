@@ -16,7 +16,7 @@ What happens here, in this order, and why:
      contradicted by a stenosis in the same segment;
   6. place the graft into a territory with a surgical stenosis (>= 70 %, >= 50 % for
      the left main);
-  7. designate the vulnerable plaque (V) and name the abnormality (E).
+  7. designate the high-risk plaque (HRP) and name the abnormality (E).
 
 Every step restricts the next one; nothing is generated freely and filtered later.
 """
@@ -232,13 +232,13 @@ def build_cases(cfg: dict, reference: dict, catalogue: dict | None = None) -> li
             declared = [m for m in declared if m != "G"]
             classified = rules.classify(lesions, declared, non_evaluable)
 
-        # 7. V designates a soft plaque, E names an abnormality
-        vulnerable_site = None
-        if "V" in classified["modifiers"]:
+        # 7. HRP designates a soft plaque, E names an abnormality
+        hrp_site = None
+        if "HRP" in classified["modifiers"]:
             soft = [l for l in lesions if l["plaque"] == "non-calcified"]
             if soft:
                 chosen = rng.choice(soft)
-                vulnerable_site = f"{chosen['vessel']} {chosen['segment']}"
+                hrp_site = f"{chosen['vessel']} {chosen['segment']}"
         exception_site = rng.choice(EXCEPTIONS) if "E" in classified["modifiers"] else None
 
         # 8. minor incidental findings (optional)
@@ -267,7 +267,7 @@ def build_cases(cfg: dict, reference: dict, catalogue: dict | None = None) -> li
             "declared_modifiers": declared,
             "stent_site": stent_site,
             "graft_site": graft_site,
-            "vulnerable_site": vulnerable_site,
+            "hrp_site": hrp_site,
             "exception_site": exception_site,
             "non_evaluable": non_evaluable,
             "agatston": agatston,

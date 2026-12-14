@@ -13,7 +13,7 @@ Reference: Cury RC et al., CAD-RADS 2.0, Radiol Cardiothorac Imaging
 from __future__ import annotations
 
 THREE_VESSELS = ("LAD", "LCX", "RCA")
-MODIFIER_ORDER = ("N", "S", "G", "E", "V")
+MODIFIER_ORDER = ("N", "HRP", "I", "S", "G", "E")  # CAD-RADS 2.0 order
 
 # Ordering used to take the maximum. "N" is handled separately: it is not a
 # stenosis grade but the impossibility of grading.
@@ -150,7 +150,7 @@ def filter_modifiers(modifiers, category: str, non_evaluable=()) -> list:
 
     - N is derived from the presence of a non-diagnostic segment (single source of
       truth), and does not apply when the category IS N.
-    - S, G, V imply atherosclerosis: impossible in CAD-RADS 0.
+    - S, G, HRP imply atherosclerosis: impossible in CAD-RADS 0.
     """
     kept = []
     for modifier in MODIFIER_ORDER:

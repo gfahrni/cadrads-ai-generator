@@ -115,7 +115,7 @@ _MODIFIER_KEYWORDS = {
     "N": ("non-diagnostic", "non diagnostic", "non-diagnostique", "non diagnostique",
           "non-evaluable", "non evaluable", "non eval", "artefact", "artifact",
           "nicht beurteilbar", "non valutabile"),
-    "V": ("vulnerab", "vulnéra", "high-risk plaque", "high risk plaque", "remodel"),
+    "HRP": ("vulnerab", "vulnéra", "high-risk plaque", "high risk plaque", "remodel"),
 }
 
 

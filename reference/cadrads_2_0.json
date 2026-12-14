@@ -1,6 +1,6 @@
 {
   "_source": "CAD-RADS 2.0 — Cury RC et al. Radiol Cardiothorac Imaging 2022;4(5):e220183. doi:10.1148/ryct.220183",
-  "_verify": "VERIFY this file against the consensus document before generating the final dataset. Categories and stenosis thresholds are stable; the modifier list (especially V vs P) must be re-read in Table 3 of the consensus. Any error here propagates into the whole dataset.",
+  "_verify": "Modifiers checked against CAD-RADS 2.0 (2026-12-14): V of CAD-RADS 1.0 renamed HRP; order N, HRP, I, S, G, E; N is a category when no stenosis >= 50 % is present, otherwise a modifier.",
 
   "categories": {
     "0":  { "stenosis_pct": [0, 0],     "label": "CAD-RADS 0",  "meaning": "No plaque, no stenosis" },
@@ -31,7 +31,8 @@
     "S": "Coronary stent",
     "G": "Bypass graft",
     "E": "Exception: non-atherosclerotic coronary abnormality",
-    "V": "Vulnerable / high-risk plaque (to be re-read in the 2.0 consensus)"
+    "HRP": "High-risk plaque: >= 2 of positive remodelling, low-attenuation plaque (< 30 HU), spotty calcification, napkin-ring sign (replaces V of CAD-RADS 1.0)",
+    "I": "Ischemia (CT-FFR or CT perfusion); not generated, see the ischemia block"
   },
 
   "vessels": {

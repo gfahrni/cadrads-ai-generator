@@ -77,11 +77,11 @@ class PlanInvariants(unittest.TestCase):
                 self.assertGreater(case["agatston"], 0, f"{case['case_id']}: calcified plaque, no calcium")
 
     # -- modifiers ---------------------------------------------------------
-    def test_vulnerable_plaque_implies_soft_plaque(self):
+    def test_high_risk_plaque_implies_soft_plaque(self):
         for case in self.cases:
-            if "V" in case["modifiers"]:
+            if "HRP" in case["modifiers"]:
                 self.assertTrue(any(l["plaque"] == "non-calcified" for l in case["lesions"]),
-                                f"{case['case_id']}: V on a fully calcified scenario")
+                                f"{case['case_id']}: HRP on a fully calcified scenario")
 
     def test_graft_targets_a_surgical_stenosis(self):
         """A bypass is indicated for >= 70 % (>= 50 % for the left main)."""
@@ -100,13 +100,13 @@ class PlanInvariants(unittest.TestCase):
                     self.assertIn(lesion["plaque"], ("calcified", "mixed"),
                                   f"{case['case_id']}: non-calcified total occlusion")
 
-    def test_vulnerable_plaque_never_on_an_occlusion(self):
+    def test_high_risk_plaque_never_on_an_occlusion(self):
         for case in self.cases:
-            if case["vulnerable_site"]:
+            if case["hrp_site"]:
                 occluded = {f"{l['vessel']} {l['segment']}" for l in case["lesions"]
                             if l["stenosis_pct"] >= 100}
-                self.assertNotIn(case["vulnerable_site"], occluded,
-                                 f"{case['case_id']}: V on a total occlusion")
+                self.assertNotIn(case["hrp_site"], occluded,
+                                 f"{case['case_id']}: HRP on a total occlusion")
 
     def test_a_graft_is_never_silently_dropped_when_a_lesion_allows_it(self):
         # G may be dropped when the only significant lesion sits in the most distal
@@ -121,14 +121,14 @@ class PlanInvariants(unittest.TestCase):
             self.assertEqual(graftable, [],
                              f"{case['case_id']}: G dropped although {graftable} could be bypassed")
 
-    def test_vulnerable_plaque_designates_a_soft_lesion(self):
+    def test_high_risk_plaque_designates_a_soft_lesion(self):
         for case in self.cases:
-            if "V" not in case["modifiers"]:
-                self.assertIsNone(case["vulnerable_site"], f"{case['case_id']}: V site without the modifier")
+            if "HRP" not in case["modifiers"]:
+                self.assertIsNone(case["hrp_site"], f"{case['case_id']}: HRP site without the modifier")
                 continue
-            self.assertTrue(case["vulnerable_site"], f"{case['case_id']}: V without a designated site")
+            self.assertTrue(case["hrp_site"], f"{case['case_id']}: HRP without a designated site")
             soft = {f"{l['vessel']} {l['segment']}" for l in case["lesions"] if l["plaque"] == "non-calcified"}
-            self.assertIn(case["vulnerable_site"], soft, f"{case['case_id']}: V site is not a soft plaque")
+            self.assertIn(case["hrp_site"], soft, f"{case['case_id']}: HRP site is not a soft plaque")
 
     def test_exception_names_a_concrete_abnormality(self):
         for case in self.cases:
@@ -137,10 +137,10 @@ class PlanInvariants(unittest.TestCase):
             else:
                 self.assertIsNone(case["exception_site"], f"{case['case_id']}: abnormality without E")
 
-    def test_no_stent_graft_or_vulnerable_plaque_in_cad_rads_0(self):
+    def test_no_stent_graft_or_high_risk_plaque_in_cad_rads_0(self):
         for case in self.cases:
             if case["cadrads"] == "0":
-                for modifier in ("S", "G", "V", "N"):
+                for modifier in ("S", "G", "HRP", "N"):
                     self.assertNotIn(modifier, case["modifiers"],
                                      f"{case['case_id']}: {modifier} in a CAD-RADS 0 case")
 
@@ -338,8 +338,8 @@ class PromptInvariants(unittest.TestCase):
     def test_v_and_e_are_rendered_in_the_scenario(self):
         for case in self.cases:
             text = self._render(case)
-            if "V" in case["modifiers"]:
-                self.assertIn("High-risk plaque", text, f"{case['case_id']}: V not described")
+            if "HRP" in case["modifiers"]:
+                self.assertIn("High-risk plaque", text, f"{case['case_id']}: HRP not described")
             if "E" in case["modifiers"]:
                 self.assertIn("Non-atherosclerotic abnormality", text, f"{case['case_id']}: E not described")
 
